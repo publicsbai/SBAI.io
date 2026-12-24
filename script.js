@@ -15,6 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = '';
     };
 
+    // Fold the Members dropdown. CSS also holds it open on :hover and :focus-within, so removing .open alone is not enough.
+    const foldGroups = () => navGroups.forEach((group) => {
+        group.classList.remove('open');
+        group.classList.add('folded');   // mutes :hover until the pointer comes back in
+        if (group.contains(document.activeElement)) document.activeElement.blur();
+        group.querySelector('.navgroup-label').setAttribute('aria-expanded', 'false');
+    });
+
     const activateTab = (targetId) => {
         // Guard: an unknown or non-tab hash (#join-us, #Members summary, a typo, a stale link) must not
         // deactivate every tab and leave a blank screen. Fall back to Home unless targetId names a real tab.
@@ -24,7 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Deactivate all tabs and links
         tabContents.forEach(tab => tab.classList.remove('active'));
         navLinks.forEach(link => link.classList.remove('active'));
-        navGroups.forEach(group => { group.classList.remove('active'); group.classList.remove('open'); });
+        navGroups.forEach(group => group.classList.remove('active'));
+        foldGroups();
 
         // Activate the target tab
         const targetTab = document.getElementById(targetId);
@@ -92,18 +101,18 @@ document.addEventListener('DOMContentLoaded', () => {
     navGroups.forEach((group) => {
         const label = group.querySelector('.navgroup-label');
         label?.addEventListener('click', () => {
-            const willOpen = !group.classList.contains('open');
-            navGroups.forEach(g => g.classList.remove('open'));
-            group.classList.toggle('open', willOpen);
-            label.setAttribute('aria-expanded', String(willOpen));
+            if (group.classList.contains('open')) return foldGroups();
+            group.classList.add('open');
+            label.setAttribute('aria-expanded', 'true');
         });
+        group.addEventListener('pointerenter', () => group.classList.remove('folded'));
     });
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('.navgroup')) navGroups.forEach(g => g.classList.remove('open'));
+        if (!e.target.closest('.navgroup')) foldGroups();
     });
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        navGroups.forEach(g => g.classList.remove('open'));
+        foldGroups();
         closeMenu();
     });
 
@@ -136,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Handle home page button clicks to navigate to other tabs
     document.body.addEventListener('click', (e) => {
-        const target = e.target.closest('a.btn');
+        const target = e.target.closest('a.btn, #our-focus a');
         if (!target) return;
 
         const targetId = target.getAttribute('href')?.replace('#', '');
@@ -184,6 +193,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
     emphasizeLabAuthors();
+
+    // --- PUBLICATION ROLE FILTER --- reads data-role on each .pub-entry; hides years left empty. Patents are untouched.
+    const pubFilter = document.querySelector('.pub-filter');
+    if (pubFilter) {
+        const buttons = [...pubFilter.querySelectorAll('button')];
+        const years = [...document.querySelectorAll('#Publications section')].filter((s) => s.querySelector('.pub-year'));
+        const papers = years.flatMap((s) => [...s.querySelectorAll('.pub-entry')]);
+        const matches = (paper, role) => role === 'all' || paper.matches(`[data-role~="${role}"]`);
+        buttons.forEach((btn) => {
+            const role = btn.dataset.filter;
+            btn.insertAdjacentHTML('beforeend', ` <span class="pub-count">${papers.filter((p) => matches(p, role)).length}</span>`);
+            btn.addEventListener('click', () => {
+                buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+                papers.forEach((p) => { p.hidden = !matches(p, role); });
+                years.forEach((s) => { s.hidden = !s.querySelector('.pub-entry:not([hidden])'); });
+            });
+        });
+    }
 
     // --- SCROLL REVEAL (pnucolab-style smooth entrance; plain IntersectionObserver, no library) ---
     const revealEls = document.querySelectorAll('.reveal');

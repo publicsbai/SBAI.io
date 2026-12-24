@@ -4,7 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Systems Biology of Aging and Immunity | SBAI</title>
-  <meta name="description" content="SBAI — Research, Members, Publications" />
+  <meta name="description" content="We study how organisms age and how their immune systems work." />
+  <!-- Link preview (KakaoTalk, Slack, X ...): og:url and og:image must stay full addresses -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Systems Biology of Aging and Immunity | SBAI" />
+  <meta property="og:description" content="We study how organisms age and how their immune systems work." />
+  <meta property="og:url" content="https://publicsbai.github.io/SBAI.io/" />
+  <meta property="og:image" content="https://publicsbai.github.io/SBAI.io/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Pretendard (below) is the primary face and covers Latin + Korean; Inter/Noto were fallback-only webfonts (render-blocking, unused) — removed. They remain named in the CSS font stack for local/system fallback. -->
@@ -142,13 +150,13 @@
       </section>
 <!-- (About the Lab merged into the hero above) -->
 <!-- Research Pillars Grid -->
-<section id="our-focus" class="max-w-full mx-auto py-24 px-12">
+<section id="our-focus" class="max-w-full mx-auto py-24 px-6 lg:px-10">
 <div class="flex flex-col gap-12">
-<div class="reveal flex justify-between items-end border-b border-border pb-8">
+<div class="reveal flex flex-col md:flex-row items-start md:items-end justify-between gap-8 border-b border-border pb-8">
 <div>
 <h2 class="text-ink">Research Pillars</h2>
 </div>
-<a href="#Research" class="btn flex items-center gap-2 bg-background-light hover:bg-primary-soft text-ink hover:text-primary text-sm font-bold px-4 py-2 rounded-lg transition-all">
+<a href="#Research" class="btn flex items-center gap-2 bg-background-light hover:bg-primary-soft text-ink hover:text-primary text-sm font-bold px-4 -ml-4 md:ml-0 py-2 rounded-lg transition-all">
 <span>See all research</span>
 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -157,43 +165,43 @@
 <div class="reveal grid grid-cols-1 md:grid-cols-3">
 
 <!-- Pillar 1 -->
-<div class="group/feature relative overflow-hidden flex flex-col py-10 border-border border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+<a href="#Research" class="group/feature relative overflow-hidden flex flex-col py-10 border-border border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
 <div class="feature-glow"></div>
-<div class="relative z-10 mb-2 px-8">
+<div class="relative z-10 mb-2 px-4 md:px-8">
 <div class="feature-bar absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-border transition-all duration-200"></div>
 <h4 class="inline-block text-2xl md:text-xl xl:text-2xl font-bold text-ink transition-transform duration-200 feature-title">Computational Methods for Multi-omics</h4>
 </div>
-<p class="relative z-10 px-8 text-lg">Building the pipelines that make multi-omics data usable.</p>
-</div>
+<p class="relative z-10 px-4 md:px-8 text-lg">Building the pipelines that make multi-omics data usable.</p>
+</a>
 
 <!-- Pillar 2 -->
-<div class="group/feature relative overflow-hidden flex flex-col py-10 border-border border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+<a href="#Research" class="group/feature relative overflow-hidden flex flex-col py-10 border-border border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
 <div class="feature-glow"></div>
-<div class="relative z-10 mb-2 px-8">
+<div class="relative z-10 mb-2 px-4 md:px-8">
 <div class="feature-bar absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-border transition-all duration-200"></div>
 <h4 class="inline-block text-2xl md:text-xl xl:text-2xl font-bold text-ink transition-transform duration-200 feature-title">Immune &amp; Rare Disease Comorbidities</h4>
 </div>
-<p class="relative z-10 px-8 text-lg">Why one disease so often pulls others along with it.</p>
-</div>
+<p class="relative z-10 px-4 md:px-8 text-lg">Why one disease so often pulls others along with it.</p>
+</a>
 
 <!-- Pillar 3 -->
-<div class="group/feature relative overflow-hidden flex flex-col py-10 border-border border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+<a href="#Research" class="group/feature relative overflow-hidden flex flex-col py-10 border-border border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
 <div class="feature-glow"></div>
-<div class="relative z-10 mb-2 px-8">
+<div class="relative z-10 mb-2 px-4 md:px-8">
 <div class="feature-bar absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-border transition-all duration-200"></div>
 <h4 class="inline-block text-2xl md:text-xl xl:text-2xl font-bold text-ink transition-transform duration-200 feature-title">Fundamental Principles of Eukaryotic Aging</h4>
 </div>
-<p class="relative z-10 px-8 text-lg">What aging looks like from yeast to humans.</p>
-</div>
+<p class="relative z-10 px-4 md:px-8 text-lg">What aging looks like from yeast to humans.</p>
+</a>
 
 </div>
 </div>
 </section>
 <!-- Join Us CTA — routes to the Contact tab (recruitment lives above the address there) -->
-<section class="max-w-full mx-auto pb-24 px-12">
+<section class="max-w-full mx-auto pb-24 px-6 lg:px-10">
 <div class="reveal border-t border-border pt-12">
 <h2 class="text-ink">Interested in Joining Our Lab?</h2>
-<p class="mt-3 max-w-xl text-xl">We recruit graduate students — Integrated MS–PhD and PhD.</p>
+<p class="mt-3 max-w-xl text-xl">We recruit graduate students and research interns.</p>
 <a href="#Contact" class="btn inline-flex items-center gap-2 bg-primary text-white text-base font-bold px-6 py-3 rounded-lg transition-all mt-6">
 <span>Join Us</span>
 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
@@ -213,7 +221,7 @@
                             What We Work On
                         </h1>
 <div>
-<a href="#Publications" class="btn flex items-center gap-2 bg-background-light hover:bg-primary-soft text-ink hover:text-primary text-sm font-bold px-6 py-3 rounded-lg transition-all">
+<a href="#Publications" class="btn flex items-center gap-2 bg-background-light hover:bg-primary-soft text-ink hover:text-primary text-sm font-bold px-6 -ml-6 md:ml-0 py-3 rounded-lg transition-all">
 <span>View Publications</span>
 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -269,7 +277,7 @@
       <div class="pi-wrap max-w-4xl mx-auto px-6 py-12">
         <h1 class="mb-12">Principal Investigator</h1>
         <div class="pi-hero flex flex-col md:flex-row items-start gap-8 md:gap-12">
-          <img class="pi-photo w-72 h-[21rem] object-cover" src="images/Members/교수님_사진.jpg" alt="Principal Investigator photo" />
+          <img class="pi-photo w-72 h-[21rem] object-cover" loading="lazy" src="images/Members/교수님_사진.jpg" alt="Principal Investigator photo" />
           <div>
             <div class="pi-name-kr" lang="ko">박지환</div>
             <div class="pi-name-en mt-1">Ji-Hwan Park</div>
@@ -374,7 +382,7 @@
       <h2 class="text-primary mt-12 mb-6">Postdoctoral Fellows</h2>
       <div class="people-grid">
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/장동민_사진.jpg" alt="장동민" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/장동민_사진.jpg" alt="장동민" />
           <div class="name-kr text-ink" lang="ko">장동민</div>
           <div class="name-en text-muted">Dongmin Jang</div>
           <div class="links"><a href="https://orcid.org/0000-0003-2451-0876" target="_blank" rel="noopener">ORCID</a></div>
@@ -385,76 +393,76 @@
       <h2 class="text-primary mt-12 mb-6">Graduate Students</h2>
       <div class="people-grid">
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/정유진_사진.jpg" alt="정유진" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/정유진_사진.jpg" alt="정유진" />
           <div class="name-kr text-ink" lang="ko">정유진</div>
           <div class="name-en text-muted">Yujin Jeong</div>
           <div class="email"><a href="mailto:mweedim3@gmail.com" class="text-muted hover:text-primary">mweedim3@gmail.com</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/엄은솔_사진.JPG" alt="엄은솔" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/엄은솔_사진.JPG" alt="엄은솔" />
           <div class="name-kr text-ink" lang="ko">엄은솔</div>
           <div class="name-en text-muted">Eunsol Um</div>
           <div class="links"><a href="https://orcid.org/0009-0000-0013-5050" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtu.be/e75c9D8PkfE" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:celine.um0828@gmail.com" class="text-muted hover:text-primary">celine.um0828@gmail.com</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/박건우_사진.jpg" alt="박건우" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/박건우_사진.jpg" alt="박건우" />
           <div class="name-kr text-ink" lang="ko">박건우</div>
           <div class="name-en text-muted">Gunwoo Park</div>
           <div class="links"><a href="https://orcid.org/0000-0002-2632-7162" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtube.com/shorts/DPYYGuGsysk" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:peterpgw@ajou.ac.kr" class="text-muted hover:text-primary">peterpgw@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/김정윤_사진.jpg" alt="김정윤" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/김정윤_사진.jpg" alt="김정윤" />
           <div class="name-kr text-ink" lang="ko">김정윤</div>
           <div class="name-en text-muted">Jeong-Yun Kim</div>
           <div class="links"><a href="https://orcid.org/0009-0004-8414-2467" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtu.be/jSYXNWuVhfU" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:yuneedjy@ajou.ac.kr" class="text-muted hover:text-primary">yuneedjy@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/오동석_사진.jpg" alt="오동석" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/오동석_사진.jpg" alt="오동석" />
           <div class="name-kr text-ink" lang="ko">오동석</div>
           <div class="name-en text-muted">Dongseok Oh</div>
           <div class="links"><a href="https://orcid.org/0009-0008-9010-6410" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtube.com/shorts/WppsYKW6zVw" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:ods990430@ajou.ac.kr" class="text-muted hover:text-primary">ods990430@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/김호준_사진.jpg" alt="김호준" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/김호준_사진.jpg" alt="김호준" />
           <div class="name-kr text-ink" lang="ko">김호준 / Lab Captain</div>
           <div class="name-en text-muted">Hojun Kim</div>
           <div class="links"><a href="https://orcid.org/0009-0004-3979-1441" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://www.youtube.com/shorts/BClRtL96PtQ" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:ghwns6655@ajou.ac.kr" class="text-muted hover:text-primary">ghwns6655@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/서종현_사진.JPG" alt="서종현" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/서종현_사진.JPG" alt="서종현" />
           <div class="name-kr text-ink" lang="ko">서종현</div>
           <div class="name-en text-muted">Jonghyun Seo</div>
           <div class="links"><a href="https://orcid.org/0009-0007-3511-2060" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtu.be/MJdT3j6xSeY" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:sjh2389@ajou.ac.kr" class="text-muted hover:text-primary">sjh2389@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/김민재_사진.jpg" alt="김민재" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/김민재_사진.jpg" alt="김민재" />
           <div class="name-kr text-ink" lang="ko">김민재</div>
           <div class="name-en text-muted">Minjae Kim</div>
           <div class="links"><a href="https://orcid.org/0009-0005-8883-7650" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtu.be/YKOmmk3g8Lw" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:minjae221@ajou.ac.kr" class="text-muted hover:text-primary">minjae221@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/유환_사진.jpg" alt="유환" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/유환_사진.jpg" alt="유환" />
           <div class="name-kr text-ink" lang="ko">유환</div>
           <div class="name-en text-muted">Hwan Yu</div>
           <div class="links"><a href="https://orcid.org/0009-0005-0778-5896" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtu.be/9O_67Dux40c" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:yh9472@ajou.ac.kr" class="text-muted hover:text-primary">yh9472@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/서채원_사진.jpg" alt="서채원" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/서채원_사진.jpg" alt="서채원" />
           <div class="name-kr text-ink" lang="ko">서채원</div>
           <div class="name-en text-muted">Chaewon Seo</div>
           <div class="links"><a href="https://orcid.org/0009-0004-2710-2565" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://scholar.google.com/citations?user=nQpRnmMAAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
           <div class="email"><a href="mailto:seochaewon@ajou.ac.kr" class="text-muted hover:text-primary">seochaewon@ajou.ac.kr</a></div>
         </div>
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/이지유_사진.jpg" alt="이지유" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/이지유_사진.jpg" alt="이지유" />
           <div class="name-kr text-ink" lang="ko">이지유</div>
           <div class="name-en text-muted">Jiyu Lee</div>
           <div class="links"><a href="https://orcid.org/0009-0009-9554-1435" target="_blank" rel="noopener">ORCID</a><span class="sep" aria-hidden="true">·</span><a href="https://youtu.be/OqH9RoUNG24" target="_blank" rel="noopener">Google Scholar</a></div>
@@ -465,19 +473,10 @@
       <h2 class="text-primary mt-12 mb-6">Administrative Staff</h2>
       <div class="people-grid">
         <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/박현정_사진.JPG" alt="박현정" />
+          <img class="photo" lang="ko" loading="lazy" src="images/Members/박현정_사진.JPG" alt="박현정" />
           <div class="name-kr text-ink" lang="ko">박현정</div>
           <div class="name-en text-muted">Hyeon-Jung Park</div>
           <div class="email"><a href="mailto:guswjd86@ajou.ac.kr" class="text-muted hover:text-primary">guswjd86@ajou.ac.kr</a></div>
-        </div>
-      </div>
-      
-      <h2 class="text-primary mt-12 mb-6">Interns</h2>
-      <div class="people-grid">
-        <div class="person-card">
-          <img class="photo" lang="ko" src="images/Members/서채영_사진.JPG" alt="서채영" />
-          <div class="name-kr text-ink" lang="ko">서채영</div>
-          <div class="name-en text-muted">Chaeyoung Seo</div>
         </div>
       </div>
     </div>
@@ -488,17 +487,12 @@
         <div class="max-w-full mx-auto px-6 py-12">
       <h1 class="mb-12">Alumni</h1>
       
-      <h2 class="text-primary mt-12 mb-6">Researchers and Administrative Staff</h2>
+      <h2 class="text-primary mt-12 mb-6">Researchers</h2>
       <div class="alumni-grid">
           <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
               <div class="name text-ink">Yumin Kim</div>
               <div class="affil text-muted">Ph.D. Graduate</div>
               <div class="period text-muted">Sep 2020 – Feb 2026</div>
-          </div>
-          <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
-              <div class="name text-ink">Hyun Jung Park</div>
-              <div class="affil text-muted">Administrative Staff</div>
-              <div class="period text-muted">May 2025 – Present</div>
           </div>
           <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
               <div class="name text-ink">Dr. Won Yong Jung</div>
@@ -520,14 +514,14 @@
       <h2 class="text-primary mt-12 mb-6">Student Mentorship and Internship</h2>
       <div class="alumni-grid">
           <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
+              <div class="name text-ink">Chaeyoung Seo</div>
+              <div class="affil text-muted">Ajou University</div>
+              <div class="period text-muted">Jan 2026 – Dec 2026</div>
+          </div>
+          <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
               <div class="name text-ink">Jaehyung Kim</div>
               <div class="affil text-muted">Ajou University</div>
               <div class="period text-muted">Mar 2026 – Jun 2026</div>
-          </div>
-          <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
-              <div class="name text-ink">Chaeyoung Seo</div>
-              <div class="affil text-muted">Ajou University</div>
-              <div class="period text-muted">Jan 2026 – </div>
           </div>
           <div class="alumni-card bg-background-light border border-border shadow-sm p-6">
               <div class="name text-ink">Kanghun Koh</div>
@@ -580,7 +574,17 @@
 <p class="text-base text-muted leading-relaxed">*, represents co-first authors; #, co-corresponding authors. <br />
      The highlighted papers indicate the ones listed as first or corresponding author.</p>
 </div>
-<h2 class="text-2xl lg:text-3xl font-bold text-ink border-b-2 border-primary pb-3 mb-10">Publications</h2>
+<div class="pub-head">
+<h2 class="text-2xl lg:text-3xl font-bold text-ink">Publications</h2>
+<!-- Role filter. TEMPORARY classification (2026-12-23, awaiting PI confirmation): data-role both highlights a paper and puts it in the filter.
+     To classify a paper add data-role="pi-corresponding pi-first lab-first" (any combination) to its .pub-entry; counts update by themselves. -->
+<div class="pub-filter" role="group" aria-label="Filter publications by author role">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="pi-corresponding" aria-pressed="false">PI · Corresponding</button>
+<button type="button" data-filter="pi-first" aria-pressed="false">PI · First</button>
+<button type="button" data-filter="lab-first" aria-pressed="false">Member · First</button>
+</div>
+</div>
 <section class="mb-12">
 <h3 class="pub-year flex items-center gap-4 mb-6"><span class="h-px bg-primary/20 flex-grow"></span>
                 2026
@@ -602,7 +606,7 @@
                 <span class="h-px bg-primary/20 flex-grow"></span>
 </h3>
 <div class="space-y-4">
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="lab-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Zinc transporter ZIP13 G289R variant from Spondylocheirodysplastic Ehlers-Danlos syndrome (SCD-EDS) is associated with abnormal hair quality.
                         </h3>
@@ -614,7 +618,7 @@
                         </p>
 
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-corresponding">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Highly accurate Korean draft genomes reveal structural variation highlighting human telomere evolution.
                         </h3>
@@ -643,7 +647,7 @@
                             Gigascience. 13:giae014. doi: 10.1093/gigascience/giae014
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-corresponding">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             KoNA: Korean Nucleotide Archive as A New Data Repository for Nucleotide Sequence Data.
                         </h3>
@@ -676,7 +680,7 @@
                             BMC Genomics. 25(1):318. doi: 10.1186/s12864-024-10239-9
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Exploring the DNA methylome of Korean patients with colorectal cancer consolidates the clinical implications of cancer-associated methylation markers.
                         </h3>
@@ -716,7 +720,7 @@
                 <span class="h-px bg-primary/20 flex-grow"></span>
 </h3>
 <div class="space-y-4">
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-corresponding lab-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Integrative single‐cell transcriptome analysis provides new insights into post‐COVID‐19 pulmonary fibrosis and potential therapeutic targets.
                         </h3>
@@ -727,7 +731,7 @@
                             J Med Virol. 95(11):e29201. doi: 10.1002/jmv.29201
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-corresponding lab-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             A systematic exploration of ginsenoside Rg5 reveals anti-inflammatory functions in airway mucosa cells.
                         </h3>
@@ -757,7 +761,7 @@
                             Exp Mol Med. 54(8):1236-1249. doi: 10.1038/s12276-022-00836-7
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-corresponding lab-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Human milk oligosaccharide 2'-fucosyllactose promotes melanin degradation via the autophagic AMPK-ULK1 signaling axis.
                         </h3>
@@ -787,7 +791,7 @@
                 <span class="h-px bg-primary/20 flex-grow"></span>
 </h3>
 <div class="space-y-4">
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Disruption of nucleocytoplasmic trafficking as a cellular senescence driver.
                         </h3>
@@ -817,7 +821,7 @@
                             Nat Commun. 11(1):2819. doi: 10.1038/s41467-020-16573-2
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Dynamic transcriptome analysis unveils key pro-resolving factors of chronic inflammatory arthritis.
                         </h3>
@@ -861,7 +865,7 @@
                             Plant Cell Physiol. 59(9):1753-64. doi: 10.1093/pcp/pcy153
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             A secretome profile indicative of oleate-induced proliferation of HepG2 hepatocellular carcinoma cells.
                         </h3>
@@ -872,7 +876,7 @@
                             Exp Mol Med. 50(8):93. doi: 10.1038/s12276-018-0120-3
                         </p>
 </div>
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Time-evolving genetic networks reveal a NAC troika that negatively regulates leaf senescence in Arabidopsis.
                         </h3>
@@ -927,7 +931,7 @@
                 <span class="h-px bg-primary/20 flex-grow"></span>
 </h3>
 <div class="space-y-4">
-<div class="pub-entry group is-highlight">
+<div class="pub-entry group" data-role="pi-first">
 <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-primary transition-colors text-ink">
                             Integrated analysis of global proteome, phosphoproteome, and glycoproteome enables complementary interpretation of disease-related protein networks.
                         </h3>
@@ -988,43 +992,47 @@
 </main></div>
 
     <div id="Contact" class="tabcontent">
-      <section class="max-w-full mx-auto py-24 px-12">
+      <section class="max-w-full mx-auto py-24 px-6 lg:px-10">
 <header class="max-w-2xl">
 <h1 class="h1">Contact</h1>
 </header>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-16 mt-16">
+<!-- Recruitment: section heading first, then eligibility (can I apply?) before documents (what to send) -->
 <div id="join-us" class="md:col-span-2 pb-12 border-b border-border/50">
-<div class="flex items-center gap-2 mb-4">
-<span class="section-label !mb-0">Join Us — Graduate Student Recruitment</span>
-</div>
-<div class="contact-detail max-w-2xl space-y-8 mt-2">
+<h2 class="text-ink mb-8">Join Us — Graduate Students &amp; Interns</h2>
+<div class="join-cols">
 <div>
-<p class="sub-header !font-bold !text-ink">How to apply</p>
+<h3 class="sub-header !font-bold !text-ink">Eligibility</h3>
+<h4 class="text-base font-semibold text-muted mt-3 mb-2">Graduate students</h4>
+<ul class="space-y-2.5 text-lg text-ink">
+<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Integrated MS–PhD and PhD applicants only</span></li>
+<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>A research internship of at least two months in the lab is required before the admission decision</span></li>
+</ul>
+<h4 class="text-base font-semibold text-muted mt-5 mb-2">Interns</h4>
+<ul class="space-y-2.5 text-lg text-ink">
+<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Undergraduate students may apply for a research internship</span></li>
+</ul>
+</div>
+<div>
+<h3 class="sub-header !font-bold !text-ink">How to apply</h3>
 <p class="text-lg text-muted mb-3">Email the following to <a class="text-primary hover:text-secondary underline underline-offset-4 decoration-border hover:decoration-primary" href="mailto:parkjihwan@ajou.ac.kr">parkjihwan@ajou.ac.kr</a>:</p>
 <ul class="space-y-2.5 text-lg text-muted">
 <li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Curriculum vitae (CV)</span></li>
 <li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Research-interest statement — Word, up to 2 pages, 12 pt</span></li>
-<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Undergraduate transcript</span></li>
-</ul>
-</div>
-<div>
-<p class="sub-header !font-bold !text-ink">Eligibility</p>
-<ul class="space-y-2.5 text-lg text-muted">
-<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Integrated MS–PhD and PhD applicants only</span></li>
-<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>A research internship of at least two months in the lab is required before the admission decision</span></li>
+<li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span><span>Undergraduate transcript — graduate applicants only</span></li>
 </ul>
 </div>
 </div>
 </div>
 <div class="flex flex-col gap-2">
-<span class="section-label">Principal Investigator</span>
+<h2 class="section-label">Principal Investigator</h2>
 <p class="sub-header !mb-0">Ji-Hwan Park (<span lang="ko">박지환</span>)</p>
 <a class="group inline-flex w-fit items-center gap-2 text-lg text-ink hover:text-primary transition-colors" href="mailto:parkjihwan@ajou.ac.kr">
 <span class="underline underline-offset-4 decoration-border group-hover:decoration-primary">parkjihwan@ajou.ac.kr</span>
 </a>
 </div>
 <div class="flex flex-col gap-2">
-<span class="section-label">Administrative Support</span>
+<h2 class="section-label">Administrative Support</h2>
 <p class="sub-header !mb-0">Hyeon-Jung Park (<span lang="ko">박현정</span>)</p>
 <a class="group inline-flex w-fit items-center gap-2 text-lg text-ink hover:text-primary transition-colors" href="mailto:guswjd86@ajou.ac.kr">
 <span class="underline underline-offset-4 decoration-border group-hover:decoration-primary">guswjd86@ajou.ac.kr</span>
@@ -1032,7 +1040,7 @@
 </div>
 <div class="md:col-span-2 pt-12 border-t border-border/50">
 <div class="flex items-center gap-2 mb-4">
-<span class="section-label !mb-0">Address</span>
+<h2 class="section-label !mb-0">Address</h2>
 </div>
 <div class="max-w-2xl">
 <p class="text-lg font-medium text-ink mb-1">Department of Biological Sciences, Ajou University</p>

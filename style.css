@@ -129,9 +129,12 @@ body.home-top .masthead-logo { max-height: 240px; opacity: 1; padding-top: 28px;
   opacity: 0; visibility: hidden; transform: translateY(-4px);
   transition: opacity .2s var(--ease-smooth), transform .2s var(--ease-smooth), visibility .2s;
 }
-.navgroup:hover .navgroup-menu,
-.navgroup:focus-within .navgroup-menu,
-.navgroup.open .navgroup-menu { opacity: 1; visibility: visible; transform: none; }
+/* .folded (script.js) = an item was just picked: ignore :hover until the pointer leaves and comes back */
+@media (min-width: 1024px) {
+  .navgroup:not(.folded):hover .navgroup-menu,
+  .navgroup:focus-within .navgroup-menu,
+  .navgroup.open .navgroup-menu { opacity: 1; visibility: visible; transform: none; }
+}
 .navgroup-menu .item { padding: 12px; border-radius: var(--radius-sm); white-space: nowrap; }
 .navgroup-menu .item:hover { background: var(--accent-soft); color: var(--primary-color); }
 
@@ -188,6 +191,7 @@ body.home-top .masthead-logo { max-height: 240px; opacity: 1; padding-top: 28px;
 /* pillar hover pop — plain CSS (no Tailwind named-group; works on deploy regardless of the CDN) */
 .group\/feature:hover .feature-title { transform: translateX(0.5rem); }
 .group\/feature:hover .feature-bar   { height: 2rem; background: #58D3DB; }
+.group\/feature:focus-visible { z-index: 11; scroll-margin: 1rem; }
 /* smooth expo easing on the pillar hover (override Tailwind duration-200 / default ease) */
 .group\/feature .feature-bar,
 .group\/feature .feature-title { transition-timing-function: var(--ease-smooth); transition-duration: .3s; }
@@ -195,6 +199,7 @@ body.home-top .masthead-logo { max-height: 240px; opacity: 1; padding-top: 28px;
    which refuses to shrink below the longest word → the text (and hover slide) spill into the next cell.
    min-width:0 lets the cell shrink to its track; break-word wraps long titles instead of overflowing. */
 .feature-title { overflow-wrap: anywhere; }   /* anywhere (not break-word) also shrinks intrinsic size → real wrap */
+@media (max-width: 767.98px) { .feature-title { text-wrap: balance; } }   /* phones: keeps "Multi-omics" on one line */
 
 /* "What We Work On" intro paragraph width — plain CSS (same value as before) so it never depends on the CDN JIT */
 .wwwo-lede { max-width: calc(40.91% + 43rem); }
@@ -355,7 +360,7 @@ a.btn:hover .btn-arrow { transform: translateX(3px); }
 .person-card .links .sep { color: var(--border); margin: 0 .45em; }
 
 /* Alumni Tab */
-.alumni-grid { display: grid; grid-template-columns: repeat(auto-fit, 250px); justify-content: center; gap: 24px 32px; }
+.alumni-grid { display: grid; grid-template-columns: repeat(auto-fit, min(250px, 100%)); justify-content: center; gap: 24px 32px; }
 .alumni-card { background: var(--light); border: 1px solid var(--border); padding: 20px; border-radius: var(--radius); transition: box-shadow 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth); }
 .alumni-card:hover { border-color: var(--primary-color); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
 .alumni-card .affil { color: var(--muted); margin-top: 4px; }
@@ -378,8 +383,8 @@ a.btn:hover .btn-arrow { transform: translateX(3px); }
   box-shadow: var(--shadow-hover);
 }
 /* First/corresponding-author papers: tinted + primary left bar (stays primary on hover) */
-.pub-entry.is-highlight { background: color-mix(in srgb, var(--primary-color) 5%, transparent); border-left: 4px solid var(--primary-color); padding-left: 1.5rem; }   /* bar width, not only color, marks it */
-.pub-entry.is-highlight:hover { border-left-color: var(--primary-color); }
+.pub-entry[data-role] { background: color-mix(in srgb, var(--primary-color) 5%, transparent); border-left: 4px solid var(--primary-color); padding-left: 1.5rem; }   /* bar width, not only color, marks it */
+.pub-entry[data-role]:hover { border-left-color: var(--primary-color); }
 
 /* Lab members' names, auto-emphasized in publication author lists (see LAB_AUTHORS in script.js) */
 .lab-author { color: var(--primary-color); font-weight: 700; }
@@ -450,7 +455,7 @@ footer {
   .navgroup { position: static; }
   .navgroup-menu {
     position: static; min-width: 0;
-    opacity: 1; visibility: visible; transform: none;
+    opacity: 1; visibility: inherit; transform: none;   /* inherit, not visible: otherwise the links stay tappable while the panel is closed */
     background: none; border: 0; box-shadow: none;
     padding: 0 0 0 16px;
   }
@@ -464,3 +469,33 @@ footer {
 @media (min-width: 1600px) {
   .people-grid, .alumni-grid { gap: 56px 48px; }
 }
+
+/* === Contact: recruitment in two columns — eligibility | how to apply ===
+   Same hairline divider as the Research columns; stacks below 1024px.
+   3rem = half of the gap-x-24 in the PI / Admin row below, so both rows share the same column edges. */
+.join-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (min-width: 1024px) {
+  .join-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .join-cols > :first-child { padding-right: 3rem; }
+  .join-cols > :last-child { padding-left: 3rem; border-left: 1px solid var(--border); }
+}
+
+/* === Publications: author-role filter — sits on the heading's own rule; the active item thickens that rule === */
+.pub-head { margin-bottom: 2.5rem; }
+.pub-head h2 { padding-bottom: .75rem; border-bottom: 2px solid var(--primary-color); }
+.pub-filter { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-top: .5rem; }
+.pub-filter button {
+  flex: 1 1 auto; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; white-space: nowrap;
+  font: inherit; font-size: 1rem; font-weight: 600; color: var(--muted);
+  box-shadow: inset 0 -1px 0 var(--border); transition: color .2s ease, box-shadow .2s ease;
+}
+.pub-filter button:hover { color: var(--ink); }
+.pub-filter button[aria-pressed="true"] { color: var(--primary-color); box-shadow: inset 0 -3px 0 var(--primary-color); }
+.pub-count { margin-left: .3em; font-weight: 400; font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .pub-head { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2px solid var(--primary-color); }
+  .pub-head h2 { border-bottom: 0; }
+  .pub-filter { column-gap: 2rem; margin-top: 0; }
+  .pub-filter button { box-shadow: none; }
+}
+.pub-entry { overflow-wrap: anywhere; }   /* very long words and DOIs must not widen the page on 320px phones */
